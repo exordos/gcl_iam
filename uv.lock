@@ -516,7 +516,7 @@ requires-dist = [
     { name = "pytest", marker = "extra == 'test'", specifier = ">=8.0.0,<9.0.0" },
     { name = "pytest-timer", marker = "extra == 'test'", specifier = ">=1.0.0,<2.0.0" },
     { name = "pytest-xdist", extras = ["psutil"], marker = "extra == 'test'", specifier = ">=3.6.1,<4.0.0" },
-    { name = "restalchemy", specifier = ">=16.1.0,<17.0.0" },
+    { name = "restalchemy", specifier = ">=17.0.0,<18.0.0" },
     { name = "ruff", marker = "extra == 'ruff'" },
     { name = "shellcheck-py", marker = "extra == 'shellcheck'" },
     { name = "tox", marker = "extra == 'dev'", specifier = ">=4.0.0" },
@@ -1194,7 +1194,7 @@ wheels = [
 
 [[package]]
 name = "restalchemy"
-version = "16.1.0"
+version = "17.0.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "email-validator" },
@@ -1207,9 +1207,9 @@ dependencies = [
     { name = "requests" },
     { name = "webob" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/e4/a2/d759898b509adb729f83363d3201b5d5cda10ee4fc82d9a346ed60a743a7/restalchemy-16.1.0.tar.gz", hash = "sha256:700e38930b4dab3ae1d34fa4b075510f9bfae92f74dd9617c6f7b46aebad768e", size = 641956, upload-time = "2026-09-22T13:41:51.245Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/c1/88/49852b25884fedbc3b53ca53b7bec0fc6faaca4e189b24c0648d1ba18c25/restalchemy-17.0.0.tar.gz", hash = "sha256:a3501becb937ea5b5d1433fecf9545b4cba28dc67d6d836be4af9d2592ec0413", size = 651932, upload-time = "2026-12-08T09:03:58.448Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/a2/29/e9c2b700d7b3e944f360ead6f4c2b06a9087f2527312839f9e9535c61720/restalchemy-16.1.0-py3-none-any.whl", hash = "sha256:f8f9988ae3fcb0f159695ced1ccecdd072681153ce94d016f619a90bc4467f7c", size = 681157, upload-time = "2026-09-22T13:41:49.39Z" },
+    { url = "https://files.pythonhosted.org/packages/55/28/43b43772afb56c65cb088ea18222a3a5e9f49f70a2c2da48278e6c62adcf/restalchemy-17.0.0-py3-none-any.whl", hash = "sha256:fa0ca0f4b8386bc0fec96f5d4e15a8260c1a750aac90d05e9254d9c5cab7a3d1", size = 692726, upload-time = "2026-12-08T09:03:56.921Z" },
 ]
 
 [[package]]
