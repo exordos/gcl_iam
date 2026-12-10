@@ -50,7 +50,7 @@ def test_rsa_helpers_roundtrip() -> None:
 
 
 def test_generate_rsa_private_key_pem_invalid_bitness() -> None:
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="Invalid RSA bitness"):
         algorithms.generate_rsa_private_key_pem(bitness=1024)
 
 

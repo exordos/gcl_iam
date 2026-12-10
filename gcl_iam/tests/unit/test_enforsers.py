@@ -18,10 +18,9 @@ import collections
 
 import pytest
 
+from gcl_iam import enforcers
 from gcl_iam import exceptions
 from gcl_iam import rules
-from gcl_iam.enforcers import Enforcer
-from gcl_iam.enforcers import Grant
 
 # Sample permissions data
 perms = [
@@ -35,18 +34,18 @@ admin_perm = ["service.resource.action", "*.*.*"]
 
 def test_enforcer_init():
     # Test default initialization
-    enforcer = Enforcer(perms)
+    enforcer = enforcers.Enforcer(perms)
 
     assert isinstance(enforcer._perms, collections.defaultdict)
 
     # Test with empty perms list
-    enforcer_empty = Enforcer([])
+    enforcer_empty = enforcers.Enforcer([])
 
     assert len(enforcer_empty._perms) == 0
 
 
 def test_load_perms():
-    enforcer = Enforcer(perms)
+    enforcer = enforcers.Enforcer(perms)
 
     expected_permissions = {
         "service": {"resource": set(["action"])},
@@ -57,47 +56,47 @@ def test_load_perms():
 
 
 def test_enforce_raw():
-    enforcer = Enforcer(perms)
+    enforcer = enforcers.Enforcer(perms)
 
     result = enforcer.enforce_raw("service.resource.action")
 
-    assert result == Grant.ALLOW
+    assert result == enforcers.Grant.ALLOW
 
 
 def test_enforce_allow():
-    enforcer = Enforcer(perms)
+    enforcer = enforcers.Enforcer(perms)
 
     result = enforcer.enforce(rules.Rule("service", "resource", "action"))
 
-    assert result == Grant.ALLOW
+    assert result == enforcers.Grant.ALLOW
 
 
 def test_enforce_admin():
-    enforcer = Enforcer(admin_perm)
+    enforcer = enforcers.Enforcer(admin_perm)
 
     result = enforcer.enforce(rules.Rule("genesis_core", "resource", "mega"))
 
-    assert result == Grant.ALLOW
+    assert result == enforcers.Grant.ALLOW
 
 
 def test_enforce_deny():
-    enforcer = Enforcer(perms)
+    enforcer = enforcers.Enforcer(perms)
 
     result = enforcer.enforce(rules.Rule("genesis_core", "resource", "other"))
 
-    assert result == Grant.DENY
+    assert result == enforcers.Grant.DENY
 
 
 def test_enforce_comparable_permission():
-    enforcer = Enforcer(perms)
+    enforcer = enforcers.Enforcer(perms)
 
     result = enforcer.enforce_raw("genesis_core.vm.create")
 
-    assert result >= Grant.ALLOW
+    assert result >= enforcers.Grant.ALLOW
 
 
 def test_error_raising_on_denied_rule():
-    enforcer = Enforcer(perms)
+    enforcer = enforcers.Enforcer(perms)
 
     with pytest.raises(exceptions.PolicyNotAuthorized) as excinfo:
         enforcer.enforce(rules.Rule("genesis_core", "resource", "other"), do_raise=True)
@@ -106,7 +105,7 @@ def test_error_raising_on_denied_rule():
 
 
 def test_error_raising_on_deny_rule_without_exception():
-    enforcer = Enforcer(perms)
+    enforcer = enforcers.Enforcer(perms)
 
     result = enforcer.enforce(
         rules.Rule("genesis_core", "resource", "other"),
@@ -114,12 +113,12 @@ def test_error_raising_on_deny_rule_without_exception():
         exc=exceptions.PolicyNotAuthorized,
     )
 
-    assert result == Grant.DENY
+    assert result == enforcers.Grant.DENY
 
 
 def test_enforce_multiple_permissions():
-    enforcer = Enforcer(perms)
+    enforcer = enforcers.Enforcer(perms)
 
     result = enforcer.enforce_raw("genesis_core.vm.*")
 
-    assert result == Grant.ALLOW
+    assert result == enforcers.Grant.ALLOW
