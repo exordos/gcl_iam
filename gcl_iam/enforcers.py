@@ -15,7 +15,7 @@
 #    under the License.
 
 import collections
-from enum import Enum
+import enum
 import logging
 
 from gcl_iam import exceptions
@@ -24,7 +24,7 @@ from gcl_iam import rules
 LOG = logging.getLogger(__name__)
 
 
-class OrderedEnum(Enum):
+class OrderedEnum(enum.Enum):
     def __ge__(self, other):
         if self.__class__ is other.__class__:
             return self.value >= other.value
